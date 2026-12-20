@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es" data-theme="light">
 <head>
@@ -254,6 +253,65 @@
       box-shadow: var(--shadow);
     }
 
+    /* Filtros de Nivel (Chips multi-selección) */
+    .filter-bar {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .filter-bar-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-chip {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .filter-chip:hover {
+      border-color: var(--primary);
+    }
+
+    .filter-chip.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .filter-chip.chip-custom.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
     /* Selector de Niveles */
     .levels-grid {
       display: grid;
@@ -301,6 +359,12 @@
       font-size: 0.85rem;
       font-weight: 700;
       line-height: 1.25;
+    }
+
+    .level-btn-saved {
+      font-size: 0.72rem;
+      color: var(--amber);
+      font-weight: 700;
     }
 
     /* Tarjetas de Frases Largas */
@@ -424,6 +488,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .inspector-meaning-row {
@@ -435,7 +500,7 @@
 
     .inspector-meaning-row input {
       flex: 1;
-      min-width: 200px;
+      min-width: 190px;
     }
 
     .translation-box {
@@ -517,7 +582,7 @@
       border-radius: 8px;
     }
 
-    input, select {
+    input, select, textarea {
       padding: 9px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
@@ -527,7 +592,7 @@
       font-family: inherit;
     }
 
-    input:focus, select:focus {
+    input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--primary);
       box-shadow: 0 0 0 3px var(--primary-soft);
@@ -553,6 +618,55 @@
 
     .practice-item-card.mastered {
       border-left: 4px solid var(--accent);
+    }
+
+    .item-origin-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .item-origin-badge.custom {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .item-pron-text {
+      font-size: 0.84rem;
+      color: var(--amber);
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    /* Formulario Agregar Palabra / Frase */
+    .add-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .add-form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-field label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
     }
 
     /* Flashcard de Estudio */
@@ -725,37 +839,7 @@
       75% { transform: translateX(5px); }
     }
 
-    /* Modales y Toast */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.65);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 1200;
-      backdrop-filter: blur(2px);
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-box {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      max-width: 500px;
-      width: 100%;
-      padding: 20px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
+    /* Toast */
     .toast {
       position: fixed;
       bottom: 20px;
@@ -808,21 +892,17 @@
       ☰ <span>Menú</span>
     </button>
     <div class="mini-menu-dropdown" id="miniMenuDropdown" role="menu">
-      <div class="menu-section-label">Apariencia y Audio</div>
+      <div class="menu-section-label">Apariencia</div>
       <button class="menu-item" id="toggleThemeBtn" role="menuitem">
         <span id="themeLabel">🌙 Modo Nocturno</span>
         <span id="themeBadge">Claro</span>
       </button>
-      <button class="menu-item" id="toggleSoundBtn" role="menuitem">
-        <span>🔔 Efectos de sonido</span>
-        <span id="soundBadge">Activado</span>
-      </button>
 
       <div class="menu-divider"></div>
-      <div class="menu-section-label">Datos en Dispositivo</div>
-      <button class="menu-item" id="openBackupBtn" role="menuitem">
-        <span>💾 Respaldar / Importar</span>
-        <span>JSON</span>
+      <div class="menu-section-label">Exportar Práctica</div>
+      <button class="menu-item" id="exportExcelMenuBtn" role="menuitem">
+        <span>📊 Descargar en Excel</span>
+        <span>.xls</span>
       </button>
     </div>
   </div>
@@ -831,11 +911,14 @@
   <header>
     <div class="header-top">
       <h1>📘 Inglés con Frases Largas</h1>
-      <p>Toca cualquier palabra para ver su significado, guárdala para practicar y domínala jugando.</p>
+      <p>Guarda palabras por nivel o agrega las tuyas, practícalas filtrando como prefieras y descárgalas en Excel.</p>
     </div>
 
     <nav class="nav-tabs" aria-label="Secciones principales">
       <button type="button" class="nav-tab active" data-view="view-levels">📖 Frases por Niveles</button>
+      <button type="button" class="nav-tab" data-view="view-add">
+        ➕ Agregar Palabra / Frase <span class="badge-count" id="customCountBadge">0</span>
+      </button>
       <button type="button" class="nav-tab" data-view="view-practice">
         📝 Lista de Practicar <span class="badge-count" id="practiceCountBadge">0</span>
       </button>
@@ -857,45 +940,94 @@
 
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
         <h3 id="currentLevelHeading" style="font-size: 1.15rem;">Nivel 1</h3>
-        <span style="font-size: 0.84rem; color: var(--text-muted);">💡 Haz clic sobre cualquier palabra para ver su significado</span>
+        <span style="font-size: 0.84rem; color: var(--text-muted);">💡 Haz clic sobre cualquier palabra para ver su significado y guardarla en este nivel</span>
       </div>
 
       <div id="sentencesContainer" style="display: flex; flex-direction: column; gap: 16px;"></div>
     </section>
 
-    <!-- VISTA 2: LISTA DE PRACTICAR -->
+    <!-- VISTA 2: AGREGAR PALABRA O FRASE PERSONALIZADA -->
+    <section id="view-add" class="view-section">
+      <div class="panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+          <div>
+            <h2 style="font-size: 1.1rem;">➕ Agregar Palabra o Frase Propia</h2>
+            <p style="font-size: 0.86rem; color: var(--text-muted);">Guarda tu propio vocabulario con traducción y pronunciación escrita. Podrás practicarlo solo o junto con todas tus palabras.</p>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn btn-primary btn-sm" id="practiceOnlyCustomBtn">🎯 Practicar solo estas</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="practiceAllFromAddBtn">📚 Practicar todas</button>
+          </div>
+        </div>
+
+        <form id="customWordForm" style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; padding: 14px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px;">
+          <div class="add-form-grid">
+            <div class="form-field">
+              <label for="customEn">Palabra o frase en inglés *</label>
+              <input type="text" id="customEn" placeholder="Ej: How are you doing?" required />
+            </div>
+            <div class="form-field">
+              <label for="customEs">Traducción en español *</label>
+              <input type="text" id="customEs" placeholder="Ej: ¿Cómo te va?" required />
+            </div>
+          </div>
+          <div class="add-form-grid">
+            <div class="form-field">
+              <label for="customPron">Pronunciación escrita (opcional)</label>
+              <input type="text" id="customPron" placeholder="Ej: jau ar iu du-in" />
+            </div>
+            <div class="form-field" style="justify-content: flex-end;">
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="submit" class="btn btn-primary" style="flex: 1;">💾 Guardar en mi lista</button>
+                <button type="button" class="btn btn-secondary" id="previewCustomAudioBtn" style="display: none;">🔊 Probar voz</button>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+          <h3 style="font-size: 1rem;">📋 Mis palabras y frases agregadas</h3>
+        </div>
+        <div id="customListContainer" class="practice-grid"></div>
+      </div>
+    </section>
+
+    <!-- VISTA 3: LISTA DE PRACTICAR -->
     <section id="view-practice" class="view-section">
       <div class="panel">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
           <div>
             <h2 style="font-size: 1.1rem;">📝 Mis Palabras para Practicar</h2>
-            <p style="font-size: 0.86rem; color: var(--text-muted);">Aquí se guardan todas las palabras que seleccionas desde las frases.</p>
+            <p style="font-size: 0.86rem; color: var(--text-muted);">Elige uno, varios niveles, tus palabras agregadas o todas para estudiar.</p>
           </div>
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn btn-accent btn-sm" id="exportExcelBtn">📊 Descargar Excel (.xls)</button>
             <button type="button" class="btn btn-primary btn-sm" id="startFlashcardBtn">🎯 Repaso con Tarjetas</button>
-            <button type="button" class="btn btn-secondary btn-sm" id="goMemoramaBtn">🃏 Ir a Memorama</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="goMemoramaBtn">🃏 Memorama</button>
             <button type="button" class="btn btn-secondary btn-sm" id="goColumnsBtn">🔗 Comparar Filas</button>
           </div>
+        </div>
+
+        <!-- Selector de filtros (Un nivel, varios niveles, propias o todas) -->
+        <div class="filter-bar">
+          <div class="filter-bar-title">
+            <span>🔍 Filtrar palabras por nivel o sección (puedes elegir varios):</span>
+            <span id="filteredSummaryText">Mostrando 0 palabras</span>
+          </div>
+          <div class="filter-chips" id="practiceFilterChips"></div>
         </div>
 
         <!-- Zona de Repaso Rápido (Flashcards) -->
         <div id="flashcardArena" style="display: none; margin-bottom: 16px;"></div>
 
-        <!-- Formulario rápido por si quiere agregar una palabra extra manualmente -->
-        <form id="manualAddForm" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;">
-          <input type="text" id="manualEn" placeholder="Agregar palabra en inglés..." style="flex: 1; min-width: 160px;" required />
-          <input type="text" id="manualEs" placeholder="Significado en español..." style="flex: 1; min-width: 160px;" required />
-          <button type="submit" class="btn btn-secondary btn-sm">➕ Añadir manual</button>
-        </form>
-
         <div id="practiceListContainer" class="practice-grid"></div>
       </div>
     </section>
 
-    <!-- VISTA 3: JUEGO DE MEMORAMA -->
+    <!-- VISTA 4: JUEGO DE MEMORAMA -->
     <section id="view-memorama" class="view-section">
       <div class="panel">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
           <div>
             <h2 style="font-size: 1.1rem;">🃏 Memorama de Vocabulario</h2>
             <p style="font-size: 0.86rem; color: var(--text-muted);">Encuentra cada palabra en inglés y su tarjeta par con el significado en español.</p>
@@ -910,6 +1042,14 @@
           </div>
         </div>
 
+        <div class="filter-bar">
+          <div class="filter-bar-title">
+            <span>🎯 Practicar Memorama con:</span>
+            <span id="memoFilterSummary">Todas</span>
+          </div>
+          <div class="filter-chips" id="memoFilterChips"></div>
+        </div>
+
         <div id="memoStatusBanner" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; font-size: 0.9rem; font-weight: 700;">
           <span id="memoMovesText">Intentos: 0</span>
           <span id="memoPairsText">Pares encontrados: 0</span>
@@ -919,10 +1059,10 @@
       </div>
     </section>
 
-    <!-- VISTA 4: COMPARAR FILAS / COLUMNAS -->
+    <!-- VISTA 5: COMPARAR FILAS / COLUMNAS -->
     <section id="view-columns" class="view-section">
       <div class="panel">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
           <div>
             <h2 style="font-size: 1.1rem;">🔗 Comparar Filas: Palabra vs. Significado</h2>
             <p style="font-size: 0.86rem; color: var(--text-muted);">1. Selecciona una palabra en inglés de la primera fila. 2. Selecciona su significado en la segunda fila.</p>
@@ -937,6 +1077,14 @@
           </div>
         </div>
 
+        <div class="filter-bar">
+          <div class="filter-bar-title">
+            <span>🎯 Comparar Filas con:</span>
+            <span id="colFilterSummary">Todas</span>
+          </div>
+          <div class="filter-chips" id="colFilterChips"></div>
+        </div>
+
         <div id="columnsScoreBar" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; font-size: 0.9rem; font-weight: 700;">
           <span id="colProgressText">Emparejadas: 0</span>
           <span id="colErrorsText">Errores: 0</span>
@@ -946,26 +1094,6 @@
       </div>
     </section>
   </main>
-
-  <!-- Modal de Respaldo -->
-  <div class="modal-backdrop" id="backupModal" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 10px;">
-        <h3 style="font-size: 1.05rem;">💾 Respaldo Local (JSON)</h3>
-        <button type="button" class="btn btn-secondary btn-sm" id="closeBackupBtn">✖</button>
-      </div>
-      <p style="font-size: 0.88rem; color: var(--text-muted);">
-        Tu lista de palabras para practicar y tu avance en los 10 niveles se guardan automáticamente en este dispositivo. Puedes descargar una copia o restaurarla cuando quieras:
-      </p>
-      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-        <button type="button" class="btn btn-primary" id="exportJsonBtn">⬇️ Descargar respaldo</button>
-        <label class="btn btn-secondary" style="cursor: pointer;">
-          ⬆️ Importar respaldo
-          <input type="file" id="importJsonInput" accept=".json" style="display: none;" />
-        </label>
-      </div>
-    </div>
-  </div>
 
   <!-- Notificación Toast -->
   <div class="toast" id="toast" role="status"></div>
@@ -980,10 +1108,12 @@
       const STORAGE_PRACTICE = "mandragora_longphrases_practice_v1";
       const STORAGE_COMPLETED = "mandragora_longphrases_completed_v1";
       const STORAGE_THEME = "mandragora_longphrases_theme_v1";
-      const STORAGE_SOUND = "mandragora_longphrases_sound_v1";
       const STORAGE_LEVEL = "mandragora_longphrases_level_v1";
 
-      // Diccionario completo de significados en español para cada palabra usada en las frases
+      // Detección de soporte de voz en el navegador
+      const CAN_SPEAK = "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined";
+
+      // Diccionario completo de significados en español
       const WORD_DICT = {
         "good": "bueno / buenos",
         "morning": "mañana",
@@ -1403,7 +1533,6 @@
         "empathetic": "empáticas",
         "inclusive": "inclusivas",
         "communities": "comunidades",
-        "take": "das / tomas",
         "today": "hoy",
         "toward": "hacia",
         "mastering": "dominar",
@@ -1421,260 +1550,100 @@
           level: 1,
           title: "Presentaciones y Rutina",
           sentences: [
-            {
-              id: "L1_S1",
-              en: "Good morning, my name is Elena and I live in a quiet neighborhood near the central park.",
-              es: "Buenos días, mi nombre es Elena y vivo en un vecindario tranquilo cerca del parque central."
-            },
-            {
-              id: "L1_S2",
-              en: "Every day I wake up early, drink a cup of hot coffee, and study English for thirty minutes.",
-              es: "Todos los días me despierto temprano, bebo una taza de café caliente y estudio inglés durante treinta minutos."
-            },
-            {
-              id: "L1_S3",
-              en: "My younger brother works at a small bookstore downtown, and he loves reading adventure novels.",
-              es: "Mi hermano menor trabaja en una pequeña librería en el centro, y le encanta leer novelas de aventura."
-            },
-            {
-              id: "L1_S4",
-              en: "We usually walk together to the bus station because the weather is very pleasant in the morning.",
-              es: "Usualmente caminamos juntos a la estación de autobús porque el clima es muy agradable por la mañana."
-            }
+            { id: "L1_S1", en: "Good morning, my name is Elena and I live in a quiet neighborhood near the central park.", es: "Buenos días, mi nombre es Elena y vivo en un vecindario tranquilo cerca del parque central." },
+            { id: "L1_S2", en: "Every day I wake up early, drink a cup of hot coffee, and study English for thirty minutes.", es: "Todos los días me despierto temprano, bebo una taza de café caliente y estudio inglés durante treinta minutos." },
+            { id: "L1_S3", en: "My younger brother works at a small bookstore downtown, and he loves reading adventure novels.", es: "Mi hermano menor trabaja en una pequeña librería en el centro, y le encanta leer novelas de aventura." },
+            { id: "L1_S4", en: "We usually walk together to the bus station because the weather is very pleasant in the morning.", es: "Usualmente caminamos juntos a la estación de autobús porque el clima es muy agradable por la mañana." }
           ]
         },
         {
           level: 2,
           title: "Ciudad, Compras y Direcciones",
           sentences: [
-            {
-              id: "L2_S1",
-              en: "Excuse me, could you tell me how to get to the nearest subway station from this corner?",
-              es: "Disculpe, ¿podría decirme cómo llegar a la estación de metro más cercana desde esta esquina?"
-            },
-            {
-              id: "L2_S2",
-              en: "I am looking for a comfortable pair of shoes and a warm jacket for my upcoming winter trip.",
-              es: "Estoy buscando un par de zapatos cómodos y una chamarra abrigadora para mi próximo viaje de invierno."
-            },
-            {
-              id: "L2_S3",
-              en: "The museum is right across the street from the old library, next to the yellow bakery.",
-              es: "El museo está justo cruzando la calle frente a la biblioteca antigua, al lado de la panadería amarilla."
-            },
-            {
-              id: "L2_S4",
-              en: "If you turn left at the next traffic light, you will see the main entrance on your right.",
-              es: "Si giras a la izquierda en el siguiente semáforo, verás la entrada principal a tu derecha."
-            }
+            { id: "L2_S1", en: "Excuse me, could you tell me how to get to the nearest subway station from this corner?", es: "Disculpe, ¿podría decirme cómo llegar a la estación de metro más cercana desde esta esquina?" },
+            { id: "L2_S2", en: "I am looking for a comfortable pair of shoes and a warm jacket for my upcoming winter trip.", es: "Estoy buscando un par de zapatos cómodos y una chamarra abrigadora para mi próximo viaje de invierno." },
+            { id: "L2_S3", en: "The museum is right across the street from the old library, next to the yellow bakery.", es: "El museo está justo cruzando la calle frente a la biblioteca antigua, al lado de la panadería amarilla." },
+            { id: "L2_S4", en: "If you turn left at the next traffic light, you will see the main entrance on your right.", es: "Si giras a la izquierda en el siguiente semáforo, verás la entrada principal a tu derecha." }
           ]
         },
         {
           level: 3,
           title: "Familia, Hogar y Estudio",
           sentences: [
-            {
-              id: "L3_S1",
-              en: "On Sunday afternoons, my whole family gathers at my grandmother's house to cook a traditional meal.",
-              es: "Los domingos por la tarde, toda mi familia se reúne en la casa de mi abuela para cocinar una comida tradicional."
-            },
-            {
-              id: "L3_S2",
-              en: "While my father prepares the fresh salad in the kitchen, the children play board games in the living room.",
-              es: "Mientras mi padre prepara la ensalada fresca en la cocina, los niños juegan juegos de mesa en la sala."
-            },
-            {
-              id: "L3_S3",
-              en: "Learning a new language requires patience, daily practice, and the courage to make mistakes without fear.",
-              es: "Aprender un nuevo idioma requiere paciencia, práctica diaria y la valentía de cometer errores sin miedo."
-            },
-            {
-              id: "L3_S4",
-              en: "Before going to sleep, I always write down five new words in my notebook and review their pronunciation.",
-              es: "Antes de ir a dormir, siempre anoto cinco palabras nuevas en mi libreta y repaso su pronunciación."
-            }
+            { id: "L3_S1", en: "On Sunday afternoons, my whole family gathers at my grandmother's house to cook a traditional meal.", es: "Los domingos por la tarde, toda mi familia se reúne en la casa de mi abuela para cocinar una comida tradicional." },
+            { id: "L3_S2", en: "While my father prepares the fresh salad in the kitchen, the children play board games in the living room.", es: "Mientras mi padre prepara la ensalada fresca en la cocina, los niños juegan juegos de mesa en la sala." },
+            { id: "L3_S3", en: "Learning a new language requires patience, daily practice, and the courage to make mistakes without fear.", es: "Aprender un nuevo idioma requiere paciencia, práctica diaria y la valentía de cometer errores sin miedo." },
+            { id: "L3_S4", en: "Before going to sleep, I always write down five new words in my notebook and review their pronunciation.", es: "Antes de ir a dormir, siempre anoto cinco palabras nuevas en mi libreta y repaso su pronunciación." }
           ]
         },
         {
           level: 4,
           title: "Comida y Restaurantes",
           sentences: [
-            {
-              id: "L4_S1",
-              en: "The waiter recommended the grilled salmon with roasted vegetables because everything is prepared fresh every morning.",
-              es: "El mesero recomendó el salmón a la parrilla con verduras rostizadas porque todo se prepara fresco cada mañana."
-            },
-            {
-              id: "L4_S2",
-              en: "Could we please have a table near the window and a glass of cold water with lemon?",
-              es: "¿Podríamos tener por favor una mesa cerca de la ventana y un vaso de agua fría con limón?"
-            },
-            {
-              id: "L4_S3",
-              en: "Although I really enjoy sweet desserts, I am trying to eat more fruit and healthy snacks this month.",
-              es: "Aunque realmente disfruto los postres dulces, estoy tratando de comer más fruta y bocadillos saludables este mes."
-            },
-            {
-              id: "L4_S4",
-              en: "When we travel to another country, tasting the local street food is always our favorite part of the experience.",
-              es: "Cuando viajamos a otro país, probar la comida callejera local es siempre nuestra parte favorita de la experiencia."
-            }
+            { id: "L4_S1", en: "The waiter recommended the grilled salmon with roasted vegetables because everything is prepared fresh every morning.", es: "El mesero recomendó el salmón a la parrilla con verduras rostizadas porque todo se prepara fresco cada mañana." },
+            { id: "L4_S2", en: "Could we please have a table near the window and a glass of cold water with lemon?", es: "¿Podríamos tener por favor una mesa cerca de la ventana y un vaso de agua fría con limón?" },
+            { id: "L4_S3", en: "Although I really enjoy sweet desserts, I am trying to eat more fruit and healthy snacks this month.", es: "Aunque realmente disfruto los postres dulces, estoy tratando de comer más fruta y bocadillos saludables este mes." },
+            { id: "L4_S4", en: "When we travel to another country, tasting the local street food is always our favorite part of the experience.", es: "Cuando viajamos a otro país, probar la comida callejera local es siempre nuestra parte favorita de la experiencia." }
           ]
         },
         {
           level: 5,
           title: "Trabajo y Tecnología",
           sentences: [
-            {
-              id: "L5_S1",
-              en: "I am currently studying software development online because I want to build useful applications for my community.",
-              es: "Actualmente estoy estudiando desarrollo de software en línea porque quiero crear aplicaciones útiles para mi comunidad."
-            },
-            {
-              id: "L5_S2",
-              en: "During our morning team meeting, we discussed how to improve the website design for mobile devices.",
-              es: "Durante nuestra reunión matutina de equipo, conversamos sobre cómo mejorar el diseño del sitio web para dispositivos móviles."
-            },
-            {
-              id: "L5_S3",
-              en: "Please remember to save your progress frequently so you do not lose any important information if the power goes out.",
-              es: "Por favor recuerda guardar tu avance frecuentemente para que no pierdas información importante si se va la luz."
-            },
-            {
-              id: "L5_S4",
-              en: "Working remotely allows people to organize their schedule better and spend more quality time with their loved ones.",
-              es: "Trabajar de forma remota permite a las personas organizar mejor su horario y pasar más tiempo de calidad con sus seres queridos."
-            }
+            { id: "L5_S1", en: "I am currently studying software development online because I want to build useful applications for my community.", es: "Actualmente estoy estudiando desarrollo de software en línea porque quiero crear aplicaciones útiles para mi comunidad." },
+            { id: "L5_S2", en: "During our morning team meeting, we discussed how to improve the website design for mobile devices.", es: "Durante nuestra reunión matutina de equipo, conversamos sobre cómo mejorar el diseño del sitio web para dispositivos móviles." },
+            { id: "L5_S3", en: "Please remember to save your progress frequently so you do not lose any important information if the power goes out.", es: "Por favor recuerda guardar tu avance frecuentemente para que no pierdas información importante si se va la luz." },
+            { id: "L5_S4", en: "Working remotely allows people to organize their schedule better and spend more quality time with their loved ones.", es: "Trabajar de forma remota permite a las personas organizar mejor su horario y pasar más tiempo de calidad con sus seres queridos." }
           ]
         },
         {
           level: 6,
           title: "Planes Futuros y Metas",
           sentences: [
-            {
-              id: "L6_S1",
-              en: "Next year I plan to visit several historical cities and practice speaking English with people from different cultures.",
-              es: "El próximo año planeo visitar varias ciudades históricas y practicar hablar inglés con personas de diferentes culturas."
-            },
-            {
-              id: "L6_S2",
-              en: "If we save a small amount of money every week, we will have enough for our summer vacation.",
-              es: "Si ahorramos una pequeña cantidad de dinero cada semana, tendremos suficiente para nuestras vacaciones de verano."
-            },
-            {
-              id: "L6_S3",
-              en: "She is going to take an intensive programming course in order to apply for an international remote job.",
-              es: "Ella va a tomar un curso intensivo de programación con el fin de postularse a un empleo remoto internacional."
-            },
-            {
-              id: "L6_S4",
-              en: "Whenever you feel tired or overwhelmed, taking a short break outside can help you clear your mind.",
-              es: "Cada vez que te sientas cansado o abrumado, tomar un breve descanso al aire libre puede ayudarte a despejar la mente."
-            }
+            { id: "L6_S1", en: "Next year I plan to visit several historical cities and practice speaking English with people from different cultures.", es: "El próximo año planeo visitar varias ciudades históricas y practicar hablar inglés con personas de diferentes culturas." },
+            { id: "L6_S2", en: "If we save a small amount of money every week, we will have enough for our summer vacation.", es: "Si ahorramos una pequeña cantidad de dinero cada semana, tendremos suficiente para nuestras vacaciones de verano." },
+            { id: "L6_S3", en: "She is going to take an intensive programming course in order to apply for an international remote job.", es: "Ella va a tomar un curso intensivo de programación con el fin de postularse a un empleo remoto internacional." },
+            { id: "L6_S4", en: "Whenever you feel tired or overwhelmed, taking a short break outside can help you clear your mind.", es: "Cada vez que te sientas cansado o abrumado, tomar un breve descanso al aire libre puede ayudarte a despejar la mente." }
           ]
         },
         {
           level: 7,
           title: "Experiencias y Pasado",
           sentences: [
-            {
-              id: "L7_S1",
-              en: "Yesterday afternoon it started raining heavily while we were walking back home from the local market.",
-              es: "Ayer por la tarde empezó a llover intensamente mientras caminábamos de regreso a casa desde el mercado local."
-            },
-            {
-              id: "L7_S2",
-              en: "When I was a child, I used to spend hours drawing imaginary maps and writing short science fiction stories.",
-              es: "Cuando era niña, solía pasar horas dibujando mapas imaginarios y escribiendo cuentos cortos de ciencia ficción."
-            },
-            {
-              id: "L7_S3",
-              en: "They finally finished renovating the community center after working together every weekend for three months.",
-              es: "Finalmente terminaron de remodelar el centro comunitario después de trabajar juntos cada fin de semana durante tres meses."
-            },
-            {
-              id: "L7_S4",
-              en: "I had never spoken English with a native speaker until I joined an international conversation club last week.",
-              es: "Nunca había hablado inglés con un hablante nativo hasta que me uní a un club internacional de conversación la semana pasada."
-            }
+            { id: "L7_S1", en: "Yesterday afternoon it started raining heavily while we were walking back home from the local market.", es: "Ayer por la tarde empezó a llover intensamente mientras caminábamos de regreso a casa desde el mercado local." },
+            { id: "L7_S2", en: "When I was a child, I used to spend hours drawing imaginary maps and writing short science fiction stories.", es: "Cuando era niña, solía pasar horas dibujando mapas imaginarios y escribiendo cuentos cortos de ciencia ficción." },
+            { id: "L7_S3", en: "They finally finished renovating the community center after working together every weekend for three months.", es: "Finalmente terminaron de remodelar el centro comunitario después de trabajar juntos cada fin de semana durante tres meses." },
+            { id: "L7_S4", en: "I had never spoken English with a native speaker until I joined an international conversation club last week.", es: "Nunca había hablado inglés con un hablante nativo hasta que me uní a un club internacional de conversación la semana pasada." }
           ]
         },
         {
           level: 8,
           title: "Salud y Naturaleza",
           sentences: [
-            {
-              id: "L8_S1",
-              en: "Drinking enough water throughout the day and sleeping eight hours every night are essential habits for good health.",
-              es: "Beber suficiente agua a lo largo del día y dormir ocho horas cada noche son hábitos esenciales para una buena salud."
-            },
-            {
-              id: "L8_S2",
-              en: "Early in the morning, hundreds of colorful birds sing in the tall trees around the peaceful lake.",
-              es: "Temprano en la mañana, cientos de aves coloridas cantan en los árboles altos alrededor del lago apacible."
-            },
-            {
-              id: "L8_S3",
-              en: "Planting native trees and recycling household waste are simple actions that protect our environment for future generations.",
-              es: "Plantar árboles nativos y reciclar los residuos del hogar son acciones sencillas que protegen nuestro medio ambiente para las futuras generaciones."
-            },
-            {
-              id: "L8_S4",
-              en: "After stretching my muscles for ten minutes, I felt much more energetic and ready to start my workday.",
-              es: "Después de estirar mis músculos durante diez minutos, me sentí con mucha más energía y lista para empezar mi jornada laboral."
-            }
+            { id: "L8_S1", en: "Drinking enough water throughout the day and sleeping eight hours every night are essential habits for good health.", es: "Beber suficiente agua a lo largo del día y dormir ocho horas cada noche son hábitos esenciales para una buena salud." },
+            { id: "L8_S2", en: "Early in the morning, hundreds of colorful birds sing in the tall trees around the peaceful lake.", es: "Temprano en la mañana, cientos de aves coloridas cantan en los árboles altos alrededor del lago apacible." },
+            { id: "L8_S3", en: "Planting native trees and recycling household waste are simple actions that protect our environment for future generations.", es: "Plantar árboles nativos y reciclar los residuos del hogar son acciones sencillas que protegen nuestro medio ambiente para las futuras generaciones." },
+            { id: "L8_S4", en: "After stretching my muscles for ten minutes, I felt much more energetic and ready to start my workday.", es: "Después de estirar mis músculos durante diez minutos, me sentí con mucha más energía y lista para empezar mi jornada laboral." }
           ]
         },
         {
           level: 9,
           title: "Opiniones y Consejos",
           sentences: [
-            {
-              id: "L9_S1",
-              en: "In my opinion, the best way to remember new vocabulary is to use each word inside a real sentence.",
-              es: "En mi opinión, la mejor manera de recordar vocabulario nuevo es usar cada palabra dentro de una oración real."
-            },
-            {
-              id: "L9_S2",
-              en: "Even though grammar rules can seem complicated at first, everything becomes much clearer with constant reading and listening.",
-              es: "Aunque las reglas gramaticales pueden parecer complicadas al principio, todo se vuelve mucho más claro con lectura y escucha constantes."
-            },
-            {
-              id: "L9_S3",
-              en: "If you encounter a difficult problem at work, try breaking it down into smaller and more manageable steps.",
-              es: "Si te encuentras con un problema difícil en el trabajo, intenta desglosarlo en pasos más pequeños y manejables."
-            },
-            {
-              id: "L9_S4",
-              en: "Honest communication and mutual respect are the foundation of any strong friendship or successful team project.",
-              es: "La comunicación honesta y el respeto mutuo son la base de cualquier amistad sólida o proyecto de equipo exitoso."
-            }
+            { id: "L9_S1", en: "In my opinion, the best way to remember new vocabulary is to use each word inside a real sentence.", es: "En mi opinión, la mejor manera de recordar vocabulario nuevo es usar cada palabra dentro de una oración real." },
+            { id: "L9_S2", en: "Even though grammar rules can seem complicated at first, everything becomes much clearer with constant reading and listening.", es: "Aunque las reglas gramaticales pueden parecer complicadas al principio, todo se vuelve mucho más claro con lectura y escucha constantes." },
+            { id: "L9_S3", en: "If you encounter a difficult problem at work, try breaking it down into smaller and more manageable steps.", es: "Si te encuentras con un problema difícil en el trabajo, intenta desglosarlo en pasos más pequeños y manejables." },
+            { id: "L9_S4", en: "Honest communication and mutual respect are the foundation of any strong friendship or successful team project.", es: "La comunicación honesta y el respeto mutuo son la base de cualquier amistad sólida o proyecto de equipo exitoso." }
           ]
         },
         {
           level: 10,
           title: "Conversación Avanzada",
           sentences: [
-            {
-              id: "L10_S1",
-              en: "Technology has completely transformed the way we learn, allowing anyone with curiosity to access knowledge from anywhere in the world.",
-              es: "La tecnología ha transformado completamente la forma en que aprendemos, permitiendo a cualquier persona con curiosidad acceder al conocimiento desde cualquier lugar del mundo."
-            },
-            {
-              id: "L10_S2",
-              en: "Despite facing several unexpected challenges along the way, the team delivered an innovative solution ahead of schedule.",
-              es: "A pesar de enfrentar varios desafíos inesperados en el camino, el equipo entregó una solución innovadora antes de lo previsto."
-            },
-            {
-              id: "L10_S3",
-              en: "Understanding different perspectives not only broadens our minds, but also helps us build more empathetic and inclusive communities.",
-              es: "Comprender diferentes perspectivas no solo amplía nuestras mentes, sino que también nos ayuda a construir comunidades más empáticas e inclusivas."
-            },
-            {
-              id: "L10_S4",
-              en: "Every small step you take today toward mastering a new skill brings you closer to achieving your biggest dreams.",
-              es: "Cada pequeño paso que das hoy hacia el dominio de una nueva habilidad te acerca más a lograr tus sueños más grandes."
-            }
+            { id: "L10_S1", en: "Technology has completely transformed the way we learn, allowing anyone with curiosity to access knowledge from anywhere in the world.", es: "La tecnología ha transformado completamente la forma en que aprendemos, permitiendo a cualquier persona con curiosidad acceder al conocimiento desde cualquier lugar del mundo." },
+            { id: "L10_S2", en: "Despite facing several unexpected challenges along the way, the team delivered an innovative solution ahead of schedule.", es: "A pesar de enfrentar varios desafíos inesperados en el camino, el equipo entregó una solución innovadora antes de lo previsto." },
+            { id: "L10_S3", en: "Understanding different perspectives not only broadens our minds, but also helps us build more empathetic and inclusive communities.", es: "Comprender diferentes perspectivas no solo amplía nuestras mentes, sino que también nos ayuda a construir comunidades más empáticas e inclusivas." },
+            { id: "L10_S4", en: "Every small step you take today toward mastering a new skill brings you closer to achieving your biggest dreams.", es: "Cada pequeño paso que das hoy hacia el dominio de una nueva habilidad te acerca más a lograr tus sueños más grandes." }
           ]
         }
       ];
@@ -1683,8 +1652,10 @@
       let practiceList = [];
       let completedSentences = [];
       let selectedLevel = Number(localStorage.getItem(STORAGE_LEVEL)) || 1;
-      let soundEnabled = localStorage.getItem(STORAGE_SOUND) !== "off";
       let activeWordSelection = { sentenceId: null, wordClean: null };
+
+      // Filtro de selección múltiple: ["all"] o combinación de ["1","2",...,"custom"]
+      let selectedFilters = ["all"];
 
       // Estado Memorama
       let memoCards = [];
@@ -1700,43 +1671,31 @@
       let colErrors = 0;
       let colRoundTotal = 0;
 
-      // Audio y Síntesis de Voz
-      function playTone(freq = 540, duration = 0.08, type = "sine") {
-        if (!soundEnabled) return;
+      // Audio de Voz (solo se usa si el navegador lo soporta)
+      function speakEnglish(text, rate = 0.94) {
+        if (!CAN_SPEAK) return;
         try {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!AudioCtx) return;
-          const ctx = new AudioCtx();
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = type;
-          osc.frequency.setValueAtTime(freq, ctx.currentTime);
-          gain.gain.setValueAtTime(0.06, ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start();
-          osc.stop(ctx.currentTime + duration);
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = "en-US";
+          utter.rate = rate;
+          const voices = window.speechSynthesis.getVoices();
+          const enVoice = voices.find(v => v.lang.startsWith("en-US")) || voices.find(v => v.lang.startsWith("en"));
+          if (enVoice) utter.voice = enVoice;
+          window.speechSynthesis.speak(utter);
         } catch (_) {}
       }
 
-      function speakEnglish(text, rate = 0.94) {
-        if (!("speechSynthesis" in window)) {
-          showToast("Tu navegador no soporta audio de voz.");
-          return;
-        }
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = "en-US";
-        utter.rate = rate;
-        const voices = window.speechSynthesis.getVoices();
-        const enVoice = voices.find(v => v.lang.startsWith("en-US")) || voices.find(v => v.lang.startsWith("en"));
-        if (enVoice) utter.voice = enVoice;
-        window.speechSynthesis.speak(utter);
-      }
-
-      if ("speechSynthesis" in window) {
+      if (CAN_SPEAK) {
         window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+        const previewBtn = document.getElementById("previewCustomAudioBtn");
+        if (previewBtn) {
+          previewBtn.style.display = "inline-flex";
+          previewBtn.addEventListener("click", () => {
+            const val = document.getElementById("customEn").value.trim();
+            if (val) speakEnglish(val, 0.92);
+          });
+        }
       }
 
       // Utilidades
@@ -1746,12 +1705,12 @@
         toast.textContent = msg;
         toast.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove("show"), 2300);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
       }
 
       function escapeHTML(str) {
         const div = document.createElement("div");
-        div.textContent = str;
+        div.textContent = String(str ?? "");
         return div.innerHTML;
       }
 
@@ -1763,11 +1722,101 @@
         return WORD_DICT[cleanKey] || "significado editable (escribe tu traducción)";
       }
 
+      function getOriginLabel(item) {
+        if (item.level === "custom") return "Mis Palabras";
+        return `Nivel ${item.level || 1}`;
+      }
+
+      // Filtrado unificado según los chips activos
+      function getFilteredPracticeList() {
+        if (selectedFilters.includes("all")) return practiceList;
+        return practiceList.filter(item => {
+          const itemKey = String(item.level || 1);
+          return selectedFilters.includes(itemKey);
+        });
+      }
+
+      function getFilterSummaryLabel() {
+        if (selectedFilters.includes("all")) return "Todas las palabras";
+        return selectedFilters.map(f => (f === "custom" ? "Mis Palabras" : `Nivel ${f}`)).join(", ");
+      }
+
+      function toggleFilterKey(key) {
+        if (key === "all") {
+          selectedFilters = ["all"];
+        } else {
+          if (selectedFilters.includes("all")) {
+            selectedFilters = [key];
+          } else if (selectedFilters.includes(key)) {
+            selectedFilters = selectedFilters.filter(k => k !== key);
+            if (selectedFilters.length === 0) selectedFilters = ["all"];
+          } else {
+            selectedFilters.push(key);
+          }
+        }
+        refreshAllFilterBars();
+        renderPracticeList();
+        if (document.getElementById("view-memorama").classList.contains("active")) initMemorama();
+        if (document.getElementById("view-columns").classList.contains("active")) initColumnsGame();
+      }
+
+      function buildFilterChipsHTML() {
+        const counts = { all: practiceList.length, custom: 0 };
+        for (let i = 1; i <= 10; i++) counts[String(i)] = 0;
+        practiceList.forEach(item => {
+          const k = String(item.level || 1);
+          if (counts[k] !== undefined) counts[k]++;
+          else counts["1"]++;
+        });
+
+        let html = `<button type="button" class="filter-chip ${selectedFilters.includes("all") ? "active" : ""}" data-filter="all">Todas (${counts.all})</button>`;
+        html += `<button type="button" class="filter-chip chip-custom ${selectedFilters.includes("custom") ? "active" : ""}" data-filter="custom">⭐ Mis Palabras (${counts.custom})</button>`;
+        for (let i = 1; i <= 10; i++) {
+          const k = String(i);
+          html += `<button type="button" class="filter-chip ${selectedFilters.includes(k) ? "active" : ""}" data-filter="${k}">N${i} (${counts[k]})</button>`;
+        }
+        return html;
+      }
+
+      function refreshAllFilterBars() {
+        const html = buildFilterChipsHTML();
+        ["practiceFilterChips", "memoFilterChips", "colFilterChips"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.innerHTML = html;
+        });
+        const label = getFilterSummaryLabel();
+        const filteredLen = getFilteredPracticeList().length;
+        const pSum = document.getElementById("filteredSummaryText");
+        if (pSum) pSum.textContent = `Mostrando ${filteredLen} (${label})`;
+        const mSum = document.getElementById("memoFilterSummary");
+        if (mSum) mSum.textContent = `${label} (${filteredLen})`;
+        const cSum = document.getElementById("colFilterSummary");
+        if (cSum) cSum.textContent = `${label} (${filteredLen})`;
+      }
+
+      ["practiceFilterChips", "memoFilterChips", "colFilterChips"].forEach(id => {
+        document.getElementById(id).addEventListener("click", (e) => {
+          const chip = e.target.closest(".filter-chip");
+          if (!chip) return;
+          toggleFilterKey(chip.dataset.filter);
+        });
+      });
+
       // Persistencia LocalStorage
       function loadData() {
         try {
           const savedPractice = JSON.parse(localStorage.getItem(STORAGE_PRACTICE));
-          if (Array.isArray(savedPractice)) practiceList = savedPractice;
+          if (Array.isArray(savedPractice)) {
+            practiceList = savedPractice.map(item => ({
+              id: item.id || String(Date.now() + Math.random()),
+              en: String(item.en || ""),
+              es: String(item.es || ""),
+              pron: String(item.pron || ""),
+              level: item.level === "custom" ? "custom" : (Number(item.level) || 1),
+              mastered: Boolean(item.mastered),
+              addedAt: item.addedAt || Date.now()
+            }));
+          }
         } catch (_) {}
         try {
           const savedComp = JSON.parse(localStorage.getItem(STORAGE_COMPLETED));
@@ -1778,6 +1827,9 @@
       function savePractice() {
         localStorage.setItem(STORAGE_PRACTICE, JSON.stringify(practiceList));
         document.getElementById("practiceCountBadge").textContent = practiceList.length;
+        const customCount = practiceList.filter(p => p.level === "custom").length;
+        document.getElementById("customCountBadge").textContent = customCount;
+        refreshAllFilterBars();
       }
 
       function saveCompleted() {
@@ -1789,6 +1841,62 @@
         const total = LEVELS_DATA.reduce((acc, lvl) => acc + lvl.sentences.length, 0);
         document.getElementById("globalProgressText").textContent = `Progreso: ${completedSentences.length}/${total} frases`;
       }
+
+      // Exportar únicamente las palabras de la lista de practicar a Excel (.xls)
+      function exportPracticeToExcel() {
+        if (practiceList.length === 0) {
+          showToast("No hay palabras en tu lista de practicar para descargar.");
+          return;
+        }
+
+        const rowsHTML = practiceList.map(item => `
+          <tr>
+            <td>${escapeHTML(getOriginLabel(item))}</td>
+            <td>${escapeHTML(item.en)}</td>
+            <td>${escapeHTML(item.es)}</td>
+            <td>${escapeHTML(item.pron || "")}</td>
+            <td>${item.mastered ? "Aprendida" : "Practicando"}</td>
+          </tr>
+        `).join("");
+
+        const excelHTML = `
+          <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+          <head>
+            <meta charset="UTF-8" />
+            <!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>Palabras para Practicar</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]-->
+          </head>
+          <body>
+            <table border="1" style="border-collapse:collapse;font-family:Arial,sans-serif;">
+              <thead>
+                <tr style="background-color:#2563eb;color:#ffffff;font-weight:bold;">
+                  <th>Nivel / Origen</th>
+                  <th>Palabra o Frase (Inglés)</th>
+                  <th>Traducción (Español)</th>
+                  <th>Pronunciación Escrita</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHTML}</tbody>
+            </table>
+          </body>
+          </html>
+        `;
+
+        const blob = new Blob(["\ufeff", excelHTML], { type: "application/vnd.ms-excel;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `palabras-para-practicar-${new Date().toISOString().slice(0, 10)}.xls`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast(`📊 Excel descargado (${practiceList.length} palabras)`);
+      }
+
+      document.getElementById("exportExcelBtn").addEventListener("click", exportPracticeToExcel);
+      document.getElementById("exportExcelMenuBtn").addEventListener("click", () => {
+        miniMenuDropdown.classList.remove("open");
+        exportPracticeToExcel();
+      });
 
       // Tema y Menú Superior Derecho
       function applyTheme(theme) {
@@ -1817,14 +1925,6 @@
       document.getElementById("toggleThemeBtn").addEventListener("click", () => {
         const curr = document.documentElement.getAttribute("data-theme");
         applyTheme(curr === "dark" ? "light" : "dark");
-        playTone(580, 0.07);
-      });
-
-      document.getElementById("toggleSoundBtn").addEventListener("click", () => {
-        soundEnabled = !soundEnabled;
-        localStorage.setItem(STORAGE_SOUND, soundEnabled ? "on" : "off");
-        document.getElementById("soundBadge").textContent = soundEnabled ? "Activado" : "Silencio";
-        if (soundEnabled) playTone(660, 0.08);
       });
 
       // Navegación entre Vistas
@@ -1835,26 +1935,34 @@
         document.querySelectorAll(".view-section").forEach(sec => {
           sec.classList.toggle("active", sec.id === viewId);
         });
+        refreshAllFilterBars();
+        if (viewId === "view-add") renderCustomList();
         if (viewId === "view-practice") renderPracticeList();
         if (viewId === "view-memorama") initMemorama();
         if (viewId === "view-columns") initColumnsGame();
       }
 
       document.querySelectorAll(".nav-tab").forEach(tab => {
-        tab.addEventListener("click", () => {
-          playTone(500, 0.05);
-          switchView(tab.dataset.view);
-        });
+        tab.addEventListener("click", () => switchView(tab.dataset.view));
       });
 
       document.getElementById("goMemoramaBtn").addEventListener("click", () => switchView("view-memorama"));
       document.getElementById("goColumnsBtn").addEventListener("click", () => switchView("view-columns"));
+      document.getElementById("practiceOnlyCustomBtn").addEventListener("click", () => {
+        selectedFilters = ["custom"];
+        switchView("view-practice");
+      });
+      document.getElementById("practiceAllFromAddBtn").addEventListener("click", () => {
+        selectedFilters = ["all"];
+        switchView("view-practice");
+      });
 
       // Renderizado de Niveles y Frases
       function renderLevelsGrid() {
         const grid = document.getElementById("levelsGrid");
         grid.innerHTML = LEVELS_DATA.map(lvl => {
           const doneInLvl = lvl.sentences.filter(s => completedSentences.includes(s.id)).length;
+          const savedInLvl = practiceList.filter(p => Number(p.level) === lvl.level).length;
           return `
             <button type="button" class="level-btn ${lvl.level === selectedLevel ? "active" : ""}" data-level="${lvl.level}">
               <div class="level-btn-top">
@@ -1862,6 +1970,7 @@
                 <span>${doneInLvl}/${lvl.sentences.length}</span>
               </div>
               <div class="level-btn-title">${escapeHTML(lvl.title)}</div>
+              <div class="level-btn-saved">💾 ${savedInLvl} guardada${savedInLvl === 1 ? "" : "s"}</div>
             </button>
           `;
         }).join("");
@@ -1873,7 +1982,6 @@
         selectedLevel = Number(btn.dataset.level);
         localStorage.setItem(STORAGE_LEVEL, String(selectedLevel));
         activeWordSelection = { sentenceId: null, wordClean: null };
-        playTone(520, 0.06);
         renderLevelsGrid();
         renderSentences();
       });
@@ -1914,8 +2022,10 @@
                 <div class="inspector-header">
                   <div class="inspector-word-title">
                     <span>🔍 "${escapeHTML(wKey)}"</span>
-                    <button type="button" class="btn btn-secondary btn-sm" data-action="speak-word" data-word="${escapeHTML(wKey)}">🔊 Pronunciar</button>
-                    <button type="button" class="btn btn-secondary btn-sm" data-action="speak-word-slow" data-word="${escapeHTML(wKey)}">🐢 Lento</button>
+                    ${CAN_SPEAK ? `
+                      <button type="button" class="btn btn-secondary btn-sm" data-action="speak-word" data-word="${escapeHTML(wKey)}">🔊 Pronunciar</button>
+                      <button type="button" class="btn btn-secondary btn-sm" data-action="speak-word-slow" data-word="${escapeHTML(wKey)}">🐢 Lento</button>
+                    ` : ""}
                   </div>
                   <button type="button" class="btn btn-secondary btn-sm" data-action="close-inspector">✖ Cerrar</button>
                 </div>
@@ -1924,9 +2034,9 @@
                   <input type="text" id="inspectorMeaningInput_${s.id}" value="${escapeHTML(meaningVal)}" />
                   ${
                     existingItem
-                      ? `<button type="button" class="btn btn-accent btn-sm" data-action="update-practice-word" data-word="${escapeHTML(wKey)}" data-sid="${s.id}">✅ En tu lista (Actualizar)</button>
+                      ? `<button type="button" class="btn btn-accent btn-sm" data-action="update-practice-word" data-word="${escapeHTML(wKey)}" data-sid="${s.id}">✅ Guardada (Actualizar)</button>
                          <button type="button" class="btn btn-danger btn-sm" data-action="remove-practice-word" data-word="${escapeHTML(wKey)}">🗑️ Quitar</button>`
-                      : `<button type="button" class="btn btn-amber btn-sm" data-action="add-practice-word" data-word="${escapeHTML(wKey)}" data-sid="${s.id}">➕ Agregar a lista de practicar</button>`
+                      : `<button type="button" class="btn btn-amber btn-sm" data-action="add-practice-word" data-word="${escapeHTML(wKey)}" data-sid="${s.id}">➕ Guardar en Nivel ${levelObj.level}</button>`
                   }
                 </div>
               </div>
@@ -1953,8 +2063,10 @@
               ${inspectorHTML}
 
               <div class="sentence-controls">
-                <button type="button" class="btn btn-primary btn-sm" data-action="speak-sentence" data-sid="${s.id}">🔊 Escuchar frase</button>
-                <button type="button" class="btn btn-secondary btn-sm" data-action="speak-sentence-slow" data-sid="${s.id}">🐢 Lento</button>
+                ${CAN_SPEAK ? `
+                  <button type="button" class="btn btn-primary btn-sm" data-action="speak-sentence" data-sid="${s.id}">🔊 Escuchar frase</button>
+                  <button type="button" class="btn btn-secondary btn-sm" data-action="speak-sentence-slow" data-sid="${s.id}">🐢 Lento</button>
+                ` : ""}
                 <button type="button" class="btn btn-secondary btn-sm" data-action="toggle-translation" data-sid="${s.id}">👁️ Traducción completa</button>
               </div>
 
@@ -1979,8 +2091,7 @@
         if (action === "inspect-word") {
           const w = btn.dataset.word;
           activeWordSelection = { sentenceId: sid, wordClean: w };
-          playTone(600, 0.06);
-          speakEnglish(w, 0.92);
+          if (CAN_SPEAK) speakEnglish(w, 0.92);
           renderSentences();
         } else if (action === "close-inspector") {
           activeWordSelection = { sentenceId: null, wordClean: null };
@@ -2002,19 +2113,22 @@
               id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
               en: w,
               es: customMeaning || lookupMeaning(w),
+              pron: "",
+              level: selectedLevel,
               mastered: false,
               addedAt: Date.now()
             });
-            showToast(`➕ "${w}" agregada a tu lista de practicar`);
+            showToast(`➕ "${w}" guardada en Nivel ${selectedLevel}`);
           }
-          playTone(700, 0.09);
           savePractice();
+          renderLevelsGrid();
           renderSentences();
         } else if (action === "remove-practice-word") {
           const w = btn.dataset.word;
+          if (!confirm(`¿Estás seguro de que quieres quitar "${w}" de tu lista?`)) return;
           practiceList = practiceList.filter(p => p.en.toLowerCase() !== w.toLowerCase());
-          playTone(360, 0.08);
           savePractice();
+          renderLevelsGrid();
           renderSentences();
           showToast(`🗑️ "${w}" quitada de tu lista`);
         } else if (action === "speak-sentence" && sentenceObj) {
@@ -2027,10 +2141,8 @@
         } else if (action === "toggle-complete") {
           if (completedSentences.includes(sid)) {
             completedSentences = completedSentences.filter(id => id !== sid);
-            playTone(420, 0.07);
           } else {
             completedSentences.push(sid);
-            playTone(720, 0.09);
             showToast("✅ ¡Frase marcada como dominada!");
           }
           saveCompleted();
@@ -2039,15 +2151,114 @@
         }
       });
 
-      // Renderizado de Lista de Practicar
+      // ==========================================
+      // SECCIÓN: AGREGAR PALABRA / FRASE PROPIA
+      // ==========================================
+      document.getElementById("customWordForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const en = document.getElementById("customEn").value.trim();
+        const es = document.getElementById("customEs").value.trim();
+        const pron = document.getElementById("customPron").value.trim();
+        if (!en || !es) return;
+
+        const existing = practiceList.find(p => p.en.toLowerCase() === en.toLowerCase());
+        if (existing) {
+          existing.es = es;
+          existing.pron = pron;
+          existing.level = "custom";
+          showToast(`✅ "${en}" actualizada en Mis Palabras`);
+        } else {
+          practiceList.unshift({
+            id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
+            en,
+            es,
+            pron,
+            level: "custom",
+            mastered: false,
+            addedAt: Date.now()
+          });
+          showToast(`➕ "${en}" agregada a Mis Palabras`);
+        }
+        e.target.reset();
+        savePractice();
+        renderCustomList();
+        renderSentences();
+      });
+
+      function renderCustomList() {
+        const container = document.getElementById("customListContainer");
+        const customItems = practiceList.filter(p => p.level === "custom");
+
+        if (customItems.length === 0) {
+          container.innerHTML = `
+            <div style="grid-column: 1 / -1; text-align: center; padding: 24px 16px; border: 1px dashed var(--border); border-radius: 12px; color: var(--text-muted);">
+              <p style="font-weight: 700;">Aún no has agregado palabras o frases propias</p>
+              <p style="font-size: 0.86rem;">Usa el formulario de arriba para guardar tu vocabulario con traducción y pronunciación escrita.</p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = customItems.map(item => `
+          <div class="practice-item-card ${item.mastered ? "mastered" : ""}" data-pid="${item.id}">
+            <div>
+              <span class="item-origin-badge custom">Mis Palabras</span>
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 6px;">
+                <span style="font-size: 1.1rem; font-weight: 800; color: var(--primary);">${escapeHTML(item.en)}</span>
+                ${CAN_SPEAK ? `<button type="button" class="btn btn-secondary btn-sm" data-caction="speak" title="Escuchar">🔊</button>` : ""}
+              </div>
+              <p style="font-size: 0.94rem; color: var(--text); margin-top: 6px;">${escapeHTML(item.es)}</p>
+              ${item.pron ? `<p class="item-pron-text">🗣️ ${escapeHTML(item.pron)}</p>` : ""}
+            </div>
+            <div style="display: flex; gap: 6px; padding-top: 8px; border-top: 1px solid var(--border);">
+              <button type="button" class="btn ${item.mastered ? "btn-accent" : "btn-secondary"} btn-sm" style="flex: 1;" data-caction="toggle-mastered">
+                ${item.mastered ? "✅ Aprendida" : "⭕ Practicando"}
+              </button>
+              <button type="button" class="btn btn-danger btn-sm" data-caction="delete" title="Eliminar">🗑️</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      document.getElementById("customListContainer").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-caction]");
+        if (!btn) return;
+        const card = btn.closest(".practice-item-card");
+        const id = card.dataset.pid;
+        const item = practiceList.find(p => p.id === id);
+        if (!item) return;
+
+        const act = btn.dataset.caction;
+        if (act === "speak") {
+          speakEnglish(item.en, 0.92);
+        } else if (act === "toggle-mastered") {
+          item.mastered = !item.mastered;
+          savePractice();
+          renderCustomList();
+        } else if (act === "delete") {
+          if (!confirm(`¿Estás seguro de que quieres borrar "${item.en}"?`)) return;
+          practiceList = practiceList.filter(p => p.id !== id);
+          savePractice();
+          renderCustomList();
+          renderSentences();
+          showToast("🗑️ Eliminada");
+        }
+      });
+
+      // ==========================================
+      // RENDERIZADO DE LISTA DE PRACTICAR
+      // ==========================================
       function renderPracticeList() {
+        refreshAllFilterBars();
         const container = document.getElementById("practiceListContainer");
-        if (practiceList.length === 0) {
+        const listToShow = getFilteredPracticeList();
+
+        if (listToShow.length === 0) {
           container.innerHTML = `
             <div style="grid-column: 1 / -1; text-align: center; padding: 28px 16px; border: 1px dashed var(--border); border-radius: 12px; color: var(--text-muted);">
-              <p style="font-weight: 700; font-size: 1rem; margin-bottom: 6px;">Aún no has agregado palabras a tu lista de practicar</p>
-              <p style="font-size: 0.88rem; margin-bottom: 12px;">Ve a "Frases por Niveles", haz clic en cualquier palabra y presiona "Agregar a lista de practicar".</p>
-              <button type="button" class="btn btn-primary btn-sm" id="loadStarterWordsBtn">✨ Cargar 6 palabras iniciales del Nivel 1</button>
+              <p style="font-weight: 700; font-size: 1rem; margin-bottom: 6px;">No hay palabras guardadas en esta selección</p>
+              <p style="font-size: 0.88rem; margin-bottom: 12px;">Guarda palabras desde los niveles, agrega las tuyas o cambia el filtro de arriba.</p>
+              ${practiceList.length === 0 ? `<button type="button" class="btn btn-primary btn-sm" id="loadStarterWordsBtn">✨ Cargar 6 palabras iniciales del Nivel 1</button>` : ""}
             </div>
           `;
           const starterBtn = document.getElementById("loadStarterWordsBtn");
@@ -2060,14 +2271,16 @@
           return;
         }
 
-        container.innerHTML = practiceList.map(item => `
+        container.innerHTML = listToShow.map(item => `
           <div class="practice-item-card ${item.mastered ? "mastered" : ""}" data-pid="${item.id}">
             <div>
-              <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px;">
-                <span style="font-size: 1.15rem; font-weight: 800; color: var(--primary);">${escapeHTML(item.en)}</span>
-                <button type="button" class="btn btn-secondary btn-sm" data-paction="speak" title="Escuchar">🔊</button>
+              <span class="item-origin-badge ${item.level === "custom" ? "custom" : ""}">${escapeHTML(getOriginLabel(item))}</span>
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 6px;">
+                <span style="font-size: 1.12rem; font-weight: 800; color: var(--primary);">${escapeHTML(item.en)}</span>
+                ${CAN_SPEAK ? `<button type="button" class="btn btn-secondary btn-sm" data-paction="speak" title="Escuchar">🔊</button>` : ""}
               </div>
               <p style="font-size: 0.94rem; color: var(--text); margin-top: 6px;">${escapeHTML(item.es)}</p>
+              ${item.pron ? `<p class="item-pron-text">🗣️ ${escapeHTML(item.pron)}</p>` : ""}
             </div>
             <div style="display: flex; gap: 6px; padding-top: 8px; border-top: 1px solid var(--border);">
               <button type="button" class="btn ${item.mastered ? "btn-accent" : "btn-secondary"} btn-sm" style="flex: 1;" data-paction="toggle-mastered">
@@ -2092,53 +2305,29 @@
           speakEnglish(item.en, 0.92);
         } else if (act === "toggle-mastered") {
           item.mastered = !item.mastered;
-          playTone(item.mastered ? 720 : 440, 0.08);
           savePractice();
           renderPracticeList();
         } else if (act === "delete") {
+          if (!confirm(`¿Estás seguro de que quieres borrar "${item.en}" de tu lista de practicar?`)) return;
           practiceList = practiceList.filter(p => p.id !== id);
-          playTone(340, 0.08);
           savePractice();
+          renderLevelsGrid();
           renderPracticeList();
           renderSentences();
           showToast("🗑️ Palabra eliminada");
         }
       });
 
-      document.getElementById("manualAddForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const en = document.getElementById("manualEn").value.trim().toLowerCase();
-        const es = document.getElementById("manualEs").value.trim();
-        if (!en || !es) return;
-        const existing = practiceList.find(p => p.en.toLowerCase() === en);
-        if (existing) {
-          existing.es = es;
-        } else {
-          practiceList.unshift({
-            id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
-            en,
-            es,
-            mastered: false,
-            addedAt: Date.now()
-          });
-        }
-        e.target.reset();
-        playTone(680, 0.08);
-        savePractice();
-        renderPracticeList();
-        renderSentences();
-        showToast(`✅ "${en}" guardada`);
-      });
-
-      // Repaso Rápido con Tarjetas (Flashcards)
+      // Repaso Rápido con Tarjetas (Flashcards) usando el filtro seleccionado
       let flashQueue = [];
       let flashIdx = 0;
       document.getElementById("startFlashcardBtn").addEventListener("click", () => {
-        if (practiceList.length === 0) {
-          showToast("Primero agrega palabras a tu lista de practicar.");
+        const filtered = getFilteredPracticeList();
+        if (filtered.length === 0) {
+          showToast("No hay palabras en esta selección para repasar.");
           return;
         }
-        flashQueue = [...practiceList].sort(() => Math.random() - 0.5);
+        flashQueue = [...filtered].sort(() => Math.random() - 0.5);
         flashIdx = 0;
         const arena = document.getElementById("flashcardArena");
         arena.style.display = "block";
@@ -2151,10 +2340,11 @@
         arena.innerHTML = `
           <div class="flashcard-box">
             <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700;">
-              Tarjeta ${flashIdx + 1} de ${flashQueue.length}
+              Tarjeta ${flashIdx + 1} de ${flashQueue.length} • ${escapeHTML(getOriginLabel(item))}
             </div>
             <div style="font-size: 1.55rem; font-weight: 800; color: var(--primary);">${escapeHTML(item.en)}</div>
-            <button type="button" class="btn btn-secondary btn-sm" id="fcSpeakBtn">🔊 Escuchar pronunciación</button>
+            ${item.pron ? `<div style="font-size: 0.95rem; font-weight: 700; color: var(--amber);">🗣️ ${escapeHTML(item.pron)}</div>` : ""}
+            ${CAN_SPEAK ? `<button type="button" class="btn btn-secondary btn-sm" id="fcSpeakBtn">🔊 Escuchar pronunciación</button>` : ""}
             <div id="fcMeaning" style="display: none; font-size: 1.15rem; font-weight: 700; color: var(--accent); padding: 8px 14px; background: var(--accent-soft); border-radius: 10px;">
               ${escapeHTML(item.es)}
             </div>
@@ -2165,8 +2355,10 @@
             </div>
           </div>
         `;
-        speakEnglish(item.en, 0.92);
-        document.getElementById("fcSpeakBtn").addEventListener("click", () => speakEnglish(item.en, 0.92));
+        if (CAN_SPEAK) {
+          speakEnglish(item.en, 0.92);
+          document.getElementById("fcSpeakBtn").addEventListener("click", () => speakEnglish(item.en, 0.92));
+        }
         document.getElementById("fcRevealBtn").addEventListener("click", () => {
           document.getElementById("fcMeaning").style.display = "block";
         });
@@ -2181,27 +2373,30 @@
 
       function seedSampleWords() {
         const samples = [
-          { en: "neighborhood", es: "vecindario / colonia" },
-          { en: "pleasant", es: "agradable" },
-          { en: "nearest", es: "más cercana" },
-          { en: "comfortable", es: "cómodo / cómoda" },
-          { en: "patience", es: "paciencia" },
-          { en: "mistakes", es: "errores" }
+          { en: "neighborhood", es: "vecindario / colonia", level: 1 },
+          { en: "pleasant", es: "agradable", level: 1 },
+          { en: "nearest", es: "más cercana", level: 2 },
+          { en: "comfortable", es: "cómodo / cómoda", level: 2 },
+          { en: "patience", es: "paciencia", level: 3 },
+          { en: "mistakes", es: "errores", level: 3 }
         ];
         samples.forEach(s => {
-          if (!practiceList.some(p => p.en === s.en)) {
+          if (!practiceList.some(p => p.en.toLowerCase() === s.en)) {
             practiceList.push({
               id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
               en: s.en,
               es: s.es,
+              pron: "",
+              level: s.level,
               mastered: false,
               addedAt: Date.now()
             });
           }
         });
         savePractice();
+        renderLevelsGrid();
         renderSentences();
-        showToast("✨ 6 palabras agregadas para practicar");
+        showToast("✨ 6 palabras agregadas en los Niveles 1, 2 y 3");
       }
 
       // ==========================================
@@ -2209,25 +2404,30 @@
       // ==========================================
       function initMemorama() {
         const board = document.getElementById("memoramaBoard");
-        if (practiceList.length < 2) {
+        const poolSource = getFilteredPracticeList();
+
+        if (poolSource.length < 2) {
           board.innerHTML = `
             <div style="text-align: center; padding: 28px 16px; border: 1px dashed var(--border); border-radius: 12px; color: var(--text-muted);">
-              <p style="font-weight: 700; margin-bottom: 6px;">Necesitas al menos 2 palabras en tu Lista de Practicar para jugar Memorama</p>
-              <p style="font-size: 0.88rem; margin-bottom: 12px;">Toca palabras en las frases para agregarlas o carga palabras de ejemplo ahora mismo:</p>
-              <button type="button" class="btn btn-primary btn-sm" id="memoSeedBtn">✨ Cargar 6 palabras y jugar</button>
+              <p style="font-weight: 700; margin-bottom: 6px;">Necesitas al menos 2 palabras en esta selección para jugar Memorama</p>
+              <p style="font-size: 0.88rem; margin-bottom: 12px;">Cambia los filtros de nivel arriba, agrega palabras o carga ejemplos:</p>
+              ${practiceList.length < 2 ? `<button type="button" class="btn btn-primary btn-sm" id="memoSeedBtn">✨ Cargar 6 palabras y jugar</button>` : ""}
             </div>
           `;
           document.getElementById("memoMovesText").textContent = "Intentos: 0";
           document.getElementById("memoPairsText").textContent = "Pares encontrados: 0";
-          document.getElementById("memoSeedBtn").addEventListener("click", () => {
-            seedSampleWords();
-            initMemorama();
-          });
+          const seedBtn = document.getElementById("memoSeedBtn");
+          if (seedBtn) {
+            seedBtn.addEventListener("click", () => {
+              seedSampleWords();
+              initMemorama();
+            });
+          }
           return;
         }
 
         const desiredPairs = Number(document.getElementById("memoPairsSelect").value) || 6;
-        const pool = [...practiceList].sort(() => Math.random() - 0.5).slice(0, desiredPairs);
+        const pool = [...poolSource].sort(() => Math.random() - 0.5).slice(0, desiredPairs);
         memoTotalPairs = pool.length;
         memoMoves = 0;
         memoMatchedCount = 0;
@@ -2278,8 +2478,7 @@
 
         card.flipped = true;
         memoFlipped.push(idx);
-        if (card.lang === "en") speakEnglish(card.text, 0.92);
-        playTone(540, 0.05);
+        if (card.lang === "en" && CAN_SPEAK) speakEnglish(card.text, 0.92);
         renderMemoBoard();
 
         if (memoFlipped.length === 2) {
@@ -2293,7 +2492,6 @@
             c2.matched = true;
             memoMatchedCount++;
             memoFlipped = [];
-            playTone(760, 0.11);
             updateMemoHUD();
             renderMemoBoard();
             if (memoMatchedCount === memoTotalPairs) {
@@ -2321,25 +2519,30 @@
       // ==========================================
       function initColumnsGame() {
         const board = document.getElementById("columnsBoard");
-        if (practiceList.length < 2) {
+        const poolSource = getFilteredPracticeList();
+
+        if (poolSource.length < 2) {
           board.innerHTML = `
             <div style="text-align: center; padding: 28px 16px; border: 1px dashed var(--border); border-radius: 12px; color: var(--text-muted);">
-              <p style="font-weight: 700; margin-bottom: 6px;">Necesitas al menos 2 palabras en tu Lista de Practicar</p>
-              <p style="font-size: 0.88rem; margin-bottom: 12px;">Guarda palabras desde las frases o carga ejemplos iniciales para comparar filas:</p>
-              <button type="button" class="btn btn-primary btn-sm" id="colSeedBtn">✨ Cargar 6 palabras y jugar</button>
+              <p style="font-weight: 700; margin-bottom: 6px;">Necesitas al menos 2 palabras en esta selección</p>
+              <p style="font-size: 0.88rem; margin-bottom: 12px;">Selecciona más niveles arriba, agrega palabras o carga ejemplos:</p>
+              ${practiceList.length < 2 ? `<button type="button" class="btn btn-primary btn-sm" id="colSeedBtn">✨ Cargar 6 palabras y jugar</button>` : ""}
             </div>
           `;
           document.getElementById("colProgressText").textContent = "Emparejadas: 0";
           document.getElementById("colErrorsText").textContent = "Errores: 0";
-          document.getElementById("colSeedBtn").addEventListener("click", () => {
-            seedSampleWords();
-            initColumnsGame();
-          });
+          const seedBtn = document.getElementById("colSeedBtn");
+          if (seedBtn) {
+            seedBtn.addEventListener("click", () => {
+              seedSampleWords();
+              initColumnsGame();
+            });
+          }
           return;
         }
 
         const count = Number(document.getElementById("colCountSelect").value) || 7;
-        const roundItems = [...practiceList].sort(() => Math.random() - 0.5).slice(0, count);
+        const roundItems = [...poolSource].sort(() => Math.random() - 0.5).slice(0, count);
         colRoundTotal = roundItems.length;
         colMatchedCount = 0;
         colErrors = 0;
@@ -2388,8 +2591,7 @@
           document.querySelectorAll('#leftColumn .match-item-btn').forEach(b => b.classList.remove("selected"));
           btn.classList.add("selected");
           colSelectedLeft = { id, btn, word: btn.dataset.word };
-          speakEnglish(btn.dataset.word, 0.92);
-          playTone(520, 0.05);
+          if (CAN_SPEAK) speakEnglish(btn.dataset.word, 0.92);
         } else if (side === "right") {
           if (!colSelectedLeft) {
             showToast("👈 Primero selecciona una palabra en inglés de la primera fila.");
@@ -2406,7 +2608,6 @@
 
             colMatchedCount++;
             colSelectedLeft = null;
-            playTone(760, 0.1);
             updateColumnsHUD();
 
             if (colMatchedCount === colRoundTotal) {
@@ -2416,7 +2617,6 @@
             colErrors++;
             updateColumnsHUD();
             btn.classList.add("wrong");
-            playTone(280, 0.14, "sawtooth");
             setTimeout(() => btn.classList.remove("wrong"), 380);
           }
         }
@@ -2425,71 +2625,8 @@
       document.getElementById("restartColumnsBtn").addEventListener("click", initColumnsGame);
       document.getElementById("colCountSelect").addEventListener("change", initColumnsGame);
 
-      // Modal Respaldo JSON
-      const backupModal = document.getElementById("backupModal");
-      document.getElementById("openBackupBtn").addEventListener("click", () => {
-        miniMenuDropdown.classList.remove("open");
-        backupModal.classList.add("open");
-      });
-      document.getElementById("closeBackupBtn").addEventListener("click", () => backupModal.classList.remove("open"));
-      backupModal.addEventListener("click", (e) => {
-        if (e.target === backupModal) backupModal.classList.remove("open");
-      });
-
-      document.getElementById("exportJsonBtn").addEventListener("click", () => {
-        const payload = { practiceList, completedSentences };
-        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `ingles-frases-largas-${new Date().toISOString().slice(0, 10)}.json`;
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast("⬇️ Respaldo descargado");
-      });
-
-      document.getElementById("importJsonInput").addEventListener("change", (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          try {
-            const data = JSON.parse(ev.target.result);
-            if (Array.isArray(data.practiceList)) {
-              const existing = new Set(practiceList.map(p => p.en.toLowerCase()));
-              data.practiceList.forEach(item => {
-                if (item && item.en && item.es && !existing.has(item.en.toLowerCase())) {
-                  practiceList.push({
-                    id: item.id || String(Date.now() + Math.random()),
-                    en: String(item.en),
-                    es: String(item.es),
-                    mastered: Boolean(item.mastered),
-                    addedAt: item.addedAt || Date.now()
-                  });
-                }
-              });
-            }
-            if (Array.isArray(data.completedSentences)) {
-              completedSentences = Array.from(new Set([...completedSentences, ...data.completedSentences]));
-            }
-            savePractice();
-            saveCompleted();
-            renderLevelsGrid();
-            renderSentences();
-            renderPracticeList();
-            backupModal.classList.remove("open");
-            showToast("⬆️ Respaldo restaurado correctamente");
-          } catch (_) {
-            showToast("❌ Archivo JSON inválido");
-          }
-        };
-        reader.readAsText(file);
-        e.target.value = "";
-      });
-
       // Inicialización
       applyTheme(localStorage.getItem(STORAGE_THEME) || "light");
-      document.getElementById("soundBadge").textContent = soundEnabled ? "Activado" : "Silencio";
       loadData();
       savePractice();
       updateGlobalProgress();
